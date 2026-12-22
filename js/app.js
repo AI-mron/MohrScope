@@ -12,7 +12,7 @@ const cases=[
 {name:"Stress · general biaxial state",kind:"stress",input:[80,20,30,25],expected:{s1:92.42640687,s2:7.57359313,sn:92.26496158,tn:-3.69770500}},
 {name:"Stress · pure normal difference",kind:"stress",input:[50,-10,0,45],expected:{s1:50,s2:-10,sn:20,tn:-30}},
 {name:"Rectangular rosette",kind:"rect",input:[400,250,-100,200,.3],expected:{ex:400,ey:-100,gamma:200,ep1:419.25824036,sx:81.31868132,sy:4.39560440,txy:15.38461538}},
-{name:"Delta rosette",kind:"delta",input:[300,100,-100,200,.3],expected:{ex:300,ey:-100/3,gamma:400/Math.sqrt(3),ep1:330.94010768,sx:59.34065934,sy:-2.19780220,txy:17.76462367}}
+{name:"Delta rosette",kind:"delta",input:[300,100,-100,200,.3],expected:{ex:300,ey:-100,gamma:400/Math.sqrt(3),ep1:330.94010768,sx:59.34065934,sy:-2.19780220,txy:17.76462367}}
 ];
 
 function runTests(){const tol=.01;let html="";cases.forEach(c=>{let got={};if(c.kind==="stress"){const r=stress(...c.input);got={s1:r.s1,s2:r.s2,sn:r.sn,tn:r.tn}}else{const[A,B,C,E,nu]=c.input;let ex,ey,gamma;if(c.kind==="rect"){ex=A;ey=C;gamma=2*B-A-C}else{ex=A;ey=(2*(B+C)-A)/3;gamma=2/Math.sqrt(3)*(B-C)}const ep=(ex+ey)/2+Math.hypot((ex-ey)/2,gamma/2),Ef=E*.001;got={ex,ey,gamma,ep1:ep,sx:Ef/(1-nu*nu)*(ex+nu*ey),sy:Ef/(1-nu*nu)*(ey+nu*ex),txy:Ef/(2*(1+nu))*gamma}}let rows=Object.entries(c.expected).map(([k,v])=>({k,v,g:got[k],pass:Math.abs(got[k]-v)<=tol})),ok=rows.every(x=>x.pass);html+=`<article class="test-case"><header>${c.name}<span class="${ok?"pass":"fail"}">${ok?"PASS":"CHECK"}</span></header><p>Inputs: ${c.input.join(", ")} · tolerance ±${tol}</p><p>${rows.map(x=>`<code>${x.k}: expected ${fmt(x.v,4)}, got ${fmt(x.g,4)} ${x.pass?"✓":"✕"}</code>`).join(" &nbsp; | &nbsp; ")}</p></article>`});$("test-list").innerHTML=html}
