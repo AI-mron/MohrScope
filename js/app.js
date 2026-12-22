@@ -11,7 +11,7 @@ function drawRosette(type){const angles=type==="rect"?[0,45,90]:[0,60,120],s=$("
 const cases=[
 {name:"Stress · general biaxial state",kind:"stress",input:[80,20,30,25],expected:{s1:92.42640687,s2:7.57359313,sn:92.26496158,tn:-3.69770500}},
 {name:"Stress · pure normal difference",kind:"stress",input:[50,-10,0,45],expected:{s1:50,s2:-10,sn:20,tn:-30}},
-{name:"Rectangular rosette",kind:"rect",input:[400,250,-100,200,.3],expected:{ex:400,ey:-100,gamma:200,ep1:420.15621187,sx:85.71428571,sy:-8.79120879,txy:15.38461538}},
+{name:"Rectangular rosette",kind:"rect",input:[400,250,-100,200,.3],expected:{ex:400,ey:-100,gamma:200,ep1:419.25824036,sx:81.31868132,sy:4.39560440,txy:15.38461538}},
 {name:"Delta rosette",kind:"delta",input:[300,100,-100,200,.3],expected:{ex:300,ey:-100/3,gamma:400/Math.sqrt(3),ep1:330.94010768,sx:59.34065934,sy:-2.19780220,txy:17.76462367}}
 ];
 
