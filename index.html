@@ -1,68 +1,323 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Interactive 2D stress transformation and strain rosette calculator.">
-  <title>StressLab 2D — Stress & Strain Analysis</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MohrScope — Interactive 2D stress transformation, Mohr's circle, and strain rosette analyzer.">
+  <title>MohrScope — 2D Stress &amp; Strain Rosette Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<header class="topbar"><a class="brand" href="#"><span class="brand-mark">σ</span><span>Stress<span class="brand-light">Lab</span><small>2D ANALYSIS WORKSPACE</small></span></a><span class="top-note">MECHANICS TOOLKIT <i></i> INTERACTIVE EDITION</span></header>
-<div class="app-shell">
-<aside class="sidebar"><div class="side-label">WORKSPACE</div>
-<button class="nav-item active" data-view="stress"><span>◉</span> 2D Stress Analysis</button>
-<button class="nav-item" data-view="rosette"><span>⌗</span> Strain Rosette</button>
-<button class="nav-item" data-view="validation"><span>✓</span> Validation</button>
-<div class="side-bottom"><div class="status-dot"></div><div><b>Calculation engine</b><small>Ready · SI units</small></div></div></aside>
-<main class="main">
-<section id="stress-view" class="view">
-<div class="page-heading"><div><div class="eyebrow">STRESS TRANSFORMATION</div><h1>2D Stress Analysis</h1><p>Explore how normal and shear stresses change as a plane rotates.</p></div><span class="unit-chip">UNITS · MPa / degrees</span></div>
-<div class="workspace-grid">
-<div class="panel input-panel"><div class="panel-heading"><div><span class="step">01</span><h2>Stress state</h2></div><button class="text-button" id="stress-reset">Reset</button></div>
-<div class="field-grid"><label>Normal stress · σx <div class="input-wrap"><input id="sx" type="number" step="any" value="80"><em>MPa</em></div></label>
-<label>Normal stress · σy <div class="input-wrap"><input id="sy" type="number" step="any" value="20"><em>MPa</em></div></label>
-<label>Shear stress · τxy <div class="input-wrap"><input id="txy" type="number" step="any" value="30"><em>MPa</em></div></label>
-<label>Plane angle · θ <div class="input-wrap"><input id="theta" type="number" step="any" value="25"><em>deg</em></div></label></div>
-<div class="range-row"><input id="theta-range" type="range" min="-180" max="180" value="25"><span id="theta-readout">25°</span></div>
-<div class="button-row"><button class="primary-button" id="stress-calc">Calculate stresses <span>→</span></button><button class="secondary-button" id="principal-angle">Set principal plane</button><button class="secondary-button" id="max-shear-angle">Set max shear</button></div>
-<div class="result-strip"><div><small>σ average</small><b id="savg">—</b><small>MPa</small></div><div><small>Mohr radius</small><b id="sradius">—</b><small>MPa</small></div><div><small>σ₁ / σ₂</small><b id="sprincipal">—</b><small>MPa</small></div></div>
-</div>
-<div class="panel result-panel"><div class="panel-heading"><div><span class="step">02</span><h2>Stress on selected plane</h2></div><span class="live-tag">LIVE RESULT</span></div>
-<div class="big-results"><div><small>Normal stress · σn</small><strong id="sn">—</strong><span>MPa</span></div><div><small>Shear stress · τnt</small><strong id="tnt">—</strong><span>MPa</span></div></div>
-<div class="result-list"><div><span>Principal stress σ₁</span><b id="p1">—</b></div><div><span>Principal stress σ₂</span><b id="p2">—</b></div><div><span>Principal plane θp</span><b id="pangle">—</b></div><div><span>Maximum in-plane shear</span><b id="maxshear">—</b></div><div><span>Max shear plane</span><b id="shearangle">—</b></div></div></div>
-<div class="panel chart-panel"><div class="panel-heading"><div><span class="step">03</span><h2>Mohr’s circle</h2></div><span class="chart-legend"><i></i> Stress state</span></div><svg id="mohr" viewBox="0 0 620 340" role="img" aria-label="Mohr circle stress transformation plot"></svg><div class="chart-foot"><span>Horizontal axis: normal stress σ (MPa)</span><span>Vertical axis: shear stress τ (MPa)</span></div></div>
-<div class="panel element-panel"><div class="panel-heading"><div><span class="step">04</span><h2>Rotated stress element</h2></div><span class="muted">θ measured counter-clockwise from +x</span></div><svg id="element" viewBox="0 0 620 300" role="img" aria-label="Original and rotated stress elements"></svg></div>
-</div>
-<div class="formula-note"><b>Sign convention</b><span>Positive normal stress is tension. Positive τxy acts in +y on the +x face. θ is the counter-clockwise angle from +x to the selected plane’s outward normal.</span></div>
-</section>
-<section id="rosette-view" class="view hidden">
-<div class="page-heading"><div><div class="eyebrow">STRAIN MEASUREMENT</div><h1>Strain Rosette</h1><p>Convert three directional strain readings into an in-plane strain and stress state.</p></div><span class="unit-chip">STRAIN · µε &nbsp; STRESS · MPa</span></div>
-<div class="workspace-grid">
-<div class="panel input-panel"><div class="panel-heading"><div><span class="step">01</span><h2>Rosette configuration</h2></div><button class="text-button" id="rosette-reset">Reset</button></div>
-<label class="full-label">Rosette type<select id="rosette-type"><option value="rect">Rectangular · 0°, 45°, 90°</option><option value="delta">Delta · 0°, 60°, 120°</option></select></label>
-<div class="field-grid"><label>Gauge A · 0° <div class="input-wrap"><input id="ea" type="number" step="any" value="400"><em>µε</em></div></label>
-<label>Gauge B · <span id="angle-b">45°</span> <div class="input-wrap"><input id="eb" type="number" step="any" value="250"><em>µε</em></div></label>
-<label>Gauge C · <span id="angle-c">90°</span> <div class="input-wrap"><input id="ec" type="number" step="any" value="-100"><em>µε</em></div></label>
-<label>Young’s modulus · E <div class="input-wrap"><input id="young" type="number" min="0.001" step="any" value="200"><em>GPa</em></div></label>
-<label>Poisson’s ratio · ν <div class="input-wrap"><input id="poisson" type="number" min="-0.99" max="0.49" step="any" value="0.3"><em>—</em></div></label></div>
-<button class="primary-button full-button" id="rosette-calc">Calculate strain & stress <span>→</span></button>
-<div class="rosette-diagram"><svg id="rosette-svg" viewBox="0 0 300 190" aria-label="Strain rosette gauge directions"></svg></div></div>
-<div class="panel result-panel"><div class="panel-heading"><div><span class="step">02</span><h2>Calculated strain state</h2></div><span class="live-tag">LIVE RESULT</span></div>
-<div class="result-list spacious"><div><span>εx</span><b id="ex">—</b></div><div><span>εy</span><b id="ey">—</b></div><div><span>Engineering shear γxy</span><b id="gxy">—</b></div><div><span>Principal strain ε₁</span><b id="ep1">—</b></div><div><span>Principal strain ε₂</span><b id="ep2">—</b></div><div><span>Principal direction θp</span><b id="epangle">—</b></div></div>
-<div class="subheading">PLANE-STRESS CONSTITUTIVE RESULTS</div><div class="stress-cards"><div><small>σx</small><b id="rsx">—</b><small>MPa</small></div><div><small>σy</small><b id="rsy">—</b><small>MPa</small></div><div><small>τxy</small><b id="rtxy">—</b><small>MPa</small></div><div><small>σ₁</small><b id="rp1">—</b><small>MPa</small></div><div><small>σ₂</small><b id="rp2">—</b><small>MPa</small></div></div></div>
-<div class="panel wide-panel"><div class="panel-heading"><div><span class="step">03</span><h2>Calculation steps</h2></div></div><div id="rosette-steps" class="steps">Enter readings to view the calculation sequence.</div></div>
-</div>
-<div class="formula-note"><b>Assumptions</b><span>Small strain, homogeneous isotropic linear-elastic material, and plane stress. E is entered in GPa; gauge readings are entered in microstrain (µε).</span></div>
-</section>
-<section id="validation-view" class="view hidden">
-<div class="page-heading"><div><div class="eyebrow">NUMERICAL CHECKS</div><h1>Validation</h1><p>Run reference cases to check the calculation functions against independently derived values.</p></div><span class="unit-chip">TOLERANCE · 0.01</span></div>
-<div class="panel wide-panel"><div class="panel-heading"><div><span class="step">01</span><h2>Reference test cases</h2></div><button class="primary-button" id="run-tests">Run all tests →</button></div>
-<div class="test-list" id="test-list"><p class="muted">Run the tests to compare calculated values with the reference results.</p></div></div>
-<div class="formula-note"><b>How to interpret</b><span>Each test compares selected outputs with fixed reference values. A test passes when every checked value is within the stated absolute tolerance. These are numerical checks, not a substitute for engineering review.</span></div>
-</section>
-<footer>STRESSLAB 2D <span>Educational tool · Verify critical results independently</span></footer>
-</main></div>
-<script src="js/app.js"></script>
-</body></html>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="MohrScope Home">
+      <span class="brand-mark">M</span>
+      <span class="brand-text">Mohr<span class="brand-accent">Scope</span></span>
+    </a>
+
+    <nav class="top-tabs" role="tablist" aria-label="Analysis modes">
+      <button class="nav-tab active" role="tab" aria-selected="true" data-view="stress">2D Stress</button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-view="rosette">Strain Rosette</button>
+      <button class="nav-tab" role="tab" aria-selected="false" data-view="validation">Validation</button>
+    </nav>
+
+    <div class="top-meta">
+      <span class="unit-pill" id="active-units">MPa · deg</span>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- ==================== 2D STRESS VIEW (3 COLUMNS, NO SCROLL) ==================== -->
+    <section id="stress-view" class="view">
+      <div class="stress-grid-3">
+        <!-- Column 1: Inputs & Results -->
+        <aside class="col-rail">
+          <div class="card compact-card">
+            <div class="card-head">
+              <h2>Stress State</h2>
+              <button class="btn-link" id="stress-reset" type="button">Reset</button>
+            </div>
+
+            <div class="input-grid">
+              <label class="field">
+                <span>Normal σ<sub>x</sub></span>
+                <div class="input-box">
+                  <input id="sx" type="number" step="any" value="80">
+                  <em>MPa</em>
+                </div>
+              </label>
+              <label class="field">
+                <span>Normal σ<sub>y</sub></span>
+                <div class="input-box">
+                  <input id="sy" type="number" step="any" value="20">
+                  <em>MPa</em>
+                </div>
+              </label>
+              <label class="field">
+                <span>Shear τ<sub>xy</sub></span>
+                <div class="input-box">
+                  <input id="txy" type="number" step="any" value="30">
+                  <em>MPa</em>
+                </div>
+              </label>
+              <label class="field">
+                <span>Angle θ</span>
+                <div class="input-box">
+                  <input id="theta" type="number" step="any" value="25">
+                  <em>deg</em>
+                </div>
+              </label>
+            </div>
+
+            <div class="slider-block">
+              <input id="theta-range" type="range" min="-180" max="180" step="0.5" value="25" aria-label="Plane angle slider">
+            </div>
+
+            <div class="preset-row">
+              <button class="btn-chip" id="principal-angle" type="button">Principal (θ<sub>p</sub>)</button>
+              <button class="btn-chip" id="max-shear-angle" type="button">Max shear (θ<sub>s</sub>)</button>
+            </div>
+          </div>
+
+          <div class="card compact-card results-card">
+            <div class="card-head">
+              <h2>Results</h2>
+              <span class="badge-live">LIVE</span>
+            </div>
+
+            <div class="hero-metrics">
+              <div class="metric-tile">
+                <span class="metric-label">Normal σ<sub>n</sub></span>
+                <strong class="metric-val" id="sn">—</strong>
+                <span class="metric-unit">MPa</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-label">Shear τ<sub>nt</sub></span>
+                <strong class="metric-val" id="tnt">—</strong>
+                <span class="metric-unit">MPa</span>
+              </div>
+            </div>
+
+            <dl class="kv-list">
+              <div><dt>Perp. normal σ<sub>t</sub></dt><dd id="st">—</dd></div>
+              <div><dt>Principal σ<sub>1</sub></dt><dd id="p1">—</dd></div>
+              <div><dt>Principal σ<sub>2</sub></dt><dd id="p2">—</dd></div>
+              <div><dt>Principal angle θ<sub>p</sub></dt><dd id="pangle">—</dd></div>
+              <div><dt>Max shear τ<sub>max</sub></dt><dd id="maxshear">—</dd></div>
+              <div><dt>Shear planes θ<sub>s</sub></dt><dd id="shearangle">—</dd></div>
+              <div><dt>Center / Radius</dt><dd id="avg-rad">—</dd></div>
+            </dl>
+          </div>
+
+          <details class="card compact-card convention-drawer">
+            <summary>Sign Convention &amp; Equations</summary>
+            <div class="drawer-body">
+              <p><strong>Normal:</strong> + tension, − compression. <strong>Shear τ<sub>xy</sub>:</strong> + in +y on +x face.</p>
+              <p><strong>Angle θ:</strong> CCW from +x to +n normal (+t is 90° CCW from +n).</p>
+              <code>σ<sub>n</sub> = σ<sub>avg</sub> + ((σ<sub>x</sub>−σ<sub>y</sub>)/2)cos2θ + τ<sub>xy</sub>sin2θ</code>
+              <code>τ<sub>nt</sub> = −((σ<sub>x</sub>−σ<sub>y</sub>)/2)sin2θ + τ<sub>xy</sub>cos2θ</code>
+            </div>
+          </details>
+        </aside>
+
+        <!-- Column 2: Compact Interactive Mohr's Circle -->
+        <div class="card compact-card mohr-col">
+          <div class="card-head">
+            <div>
+              <h2>Mohr’s Circle</h2>
+              <p class="card-sub">Drag gold dot P to rotate θ · hover points for values</p>
+            </div>
+            <div class="legend-pills">
+              <span class="leg"><i class="dot-teal"></i>A</span>
+              <span class="leg"><i class="dot-gold"></i>P</span>
+            </div>
+          </div>
+          <div class="svg-wrap mohr-wrap-fill" id="mohr-wrap">
+            <svg id="mohr" viewBox="0 0 460 430" role="img" aria-label="Interactive Mohr circle"></svg>
+            <div class="svg-tooltip hidden" id="mohr-tooltip"></div>
+          </div>
+        </div>
+
+        <!-- Column 3: 2 Rows (Upper = Original Element, Lower = Rotated Element) -->
+        <div class="col-elements">
+          <div class="card compact-card element-row">
+            <div class="card-head">
+              <h2>Original Element (x–y)</h2>
+              <span class="el-tag">θ = 0°</span>
+            </div>
+            <div class="svg-wrap element-svg-wrap">
+              <svg id="element-orig" viewBox="0 0 300 225" role="img" aria-label="Original stress element"></svg>
+            </div>
+          </div>
+
+          <div class="card compact-card element-row">
+            <div class="card-head">
+              <h2>Rotated Element (n–t)</h2>
+              <span class="el-tag el-tag-gold" id="rot-angle-tag">θ = 25.0°</span>
+            </div>
+            <div class="svg-wrap element-svg-wrap">
+              <svg id="element-rot" viewBox="0 0 300 225" role="img" aria-label="Rotated stress element"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STRAIN ROSETTE VIEW (3 COLUMNS) ==================== -->
+    <section id="rosette-view" class="view hidden">
+      <div class="rosette-grid-3">
+        <!-- Column 1: Inputs & Results -->
+        <aside class="col-rail">
+          <div class="card compact-card">
+            <div class="card-head">
+              <h2>Rosette Inputs</h2>
+              <button class="btn-link" id="rosette-reset" type="button">Reset</button>
+            </div>
+
+            <label class="field full-width">
+              <span>Rosette geometry</span>
+              <select id="rosette-type">
+                <option value="rect">Rectangular (0°, 45°, 90°)</option>
+                <option value="delta">Delta (0°, 60°, 120°)</option>
+              </select>
+            </label>
+
+            <div class="input-grid">
+              <label class="field">
+                <span>Gauge A · 0°</span>
+                <div class="input-box">
+                  <input id="ea" type="number" step="any" value="400">
+                  <em>µε</em>
+                </div>
+              </label>
+              <label class="field">
+                <span>Gauge B · <span id="angle-b">45°</span></span>
+                <div class="input-box">
+                  <input id="eb" type="number" step="any" value="250">
+                  <em>µε</em>
+                </div>
+              </label>
+              <label class="field">
+                <span>Gauge C · <span id="angle-c">90°</span></span>
+                <div class="input-box">
+                  <input id="ec" type="number" step="any" value="-100">
+                  <em>µε</em>
+                </div>
+              </label>
+              <label class="field">
+                <span>Modulus E</span>
+                <div class="input-box">
+                  <input id="young" type="number" min="0.001" step="any" value="200">
+                  <em>GPa</em>
+                </div>
+              </label>
+              <label class="field full-width">
+                <span>Poisson’s ratio ν</span>
+                <div class="input-box">
+                  <input id="poisson" type="number" min="-0.99" max="0.49" step="any" value="0.3">
+                  <em>—</em>
+                </div>
+              </label>
+            </div>
+            <p class="error-msg hidden" id="rosette-error"></p>
+          </div>
+
+          <div class="card compact-card results-card">
+            <div class="card-head">
+              <h2>Strain &amp; Stress</h2>
+              <span class="badge-live">PLANE STRESS</span>
+            </div>
+
+            <dl class="kv-list">
+              <div><dt>Normal ε<sub>x</sub></dt><dd id="ex">—</dd></div>
+              <div><dt>Normal ε<sub>y</sub></dt><dd id="ey">—</dd></div>
+              <div><dt>Eng. shear γ<sub>xy</sub></dt><dd id="gxy">—</dd></div>
+              <div><dt>Principal ε<sub>1</sub></dt><dd id="ep1">—</dd></div>
+              <div><dt>Principal ε<sub>2</sub></dt><dd id="ep2">—</dd></div>
+              <div><dt>Max shear γ<sub>max</sub></dt><dd id="gmax">—</dd></div>
+              <div><dt>Principal θ<sub>p</sub></dt><dd id="epangle">—</dd></div>
+            </dl>
+
+            <div class="sub-label">STRESSES (MPa)</div>
+            <div class="stress-strip">
+              <div><span>σ<sub>x</sub></span><strong id="rsx">—</strong></div>
+              <div><span>σ<sub>y</sub></span><strong id="rsy">—</strong></div>
+              <div><span>τ<sub>xy</sub></span><strong id="rtxy">—</strong></div>
+              <div><span>σ<sub>1</sub></span><strong id="rp1">—</strong></div>
+              <div><span>σ<sub>2</sub></span><strong id="rp2">—</strong></div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Column 2: Gauge Diagram + Strain Mohr's Circle (2 rows) -->
+        <div class="col-elements">
+          <div class="card compact-card element-row">
+            <div class="card-head">
+              <h2>Gauge Orientation</h2>
+              <span class="el-tag">µε</span>
+            </div>
+            <div class="svg-wrap element-svg-wrap">
+              <svg id="rosette-svg" viewBox="0 0 340 225" role="img" aria-label="Strain rosette gauge directions"></svg>
+            </div>
+          </div>
+
+          <div class="card compact-card element-row">
+            <div class="card-head">
+              <h2>Strain Mohr’s Circle</h2>
+              <span class="el-tag">ε vs γ/2</span>
+            </div>
+            <div class="svg-wrap element-svg-wrap">
+              <svg id="strain-mohr" viewBox="0 0 340 225" role="img" aria-label="Strain Mohr circle"></svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 3: Step-by-Step Derivation -->
+        <div class="card compact-card steps-col">
+          <div class="card-head">
+            <h2>Step-by-Step Derivation</h2>
+          </div>
+          <div id="rosette-steps" class="steps-stack">Enter readings to view the calculation sequence.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VALIDATION VIEW ==================== -->
+    <section id="validation-view" class="view hidden">
+      <div class="card validation-card">
+        <div class="card-head">
+          <div>
+            <h2>Numerical Validation Against Hand Calculations</h2>
+            <p class="card-sub">Automatic verification of 2D stress transformation and both strain rosette types (tolerance ±0.01).</p>
+          </div>
+          <button class="btn-chip" id="run-tests" type="button">Re-run checks</button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="val-table">
+            <thead>
+              <tr>
+                <th>Scenario</th>
+                <th>Inputs</th>
+                <th>Expected vs. Computed</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="test-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <span>MohrScope · EMT 5203 Experimental Stress Analysis</span>
+    <span>All calculations run locally in your browser</span>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

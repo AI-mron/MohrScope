@@ -1,4 +1,4 @@
-# StressLab 2D
+# MohrScope
 
 An interactive, browser-based educational tool for **2D stress transformation** and **strain-rosette analysis**. Built with plain HTML, CSS and JavaScript—no framework or build step required.
 
@@ -6,13 +6,14 @@ An interactive, browser-based educational tool for **2D stress transformation** 
 Open `index.html` in a modern browser, or serve the folder with any static web server. The app has no backend and does not send entered values anywhere.
 
 ## Features
-- Calculate normal and shear stress on a selected plane.
-- Principal stresses, principal direction and maximum in-plane shear.
-- Interactive Mohr's circle and a rotated stress-element sketch.
-- Rectangular (0°, 45°, 90°) and delta (0°, 60°, 120°) strain rosettes.
-- Recover in-plane strain components and principal strains.
+- Calculate normal and shear stress on a selected plane ($\sigma_n$, $\sigma_t$, $\tau_{nt}$).
+- Principal stresses, principal direction, and maximum in-plane shear.
+- Interactive Mohr's circle (drag the plane marker to rotate $\theta$, hover points for exact coordinates, $2\theta$ arc, numeric axis ticks).
+- Physically accurate original and rotated stress elements (tension/compression color-coding and shear arrows on all faces).
+- Rectangular (0°, 45°, 90°) and delta (0°, 60°, 120°) strain rosettes with gauge diagram and strain Mohr's circle.
+- Recover in-plane strain components ($\varepsilon_x$, $\varepsilon_y$, $\gamma_{xy}$), principal strains, and maximum in-plane shear strain ($\gamma_{\max}$).
 - Convert strain to stress using isotropic linear elasticity under plane stress.
-- Built-in numerical reference checks.
+- Auto-running validation comparison table with one-click case loading into the calculator.
 
 ## Equations and conventions
 
@@ -82,7 +83,14 @@ Here the displayed implementation converts the E·µε product to MPa using the 
 - No temperature, plasticity, anisotropy, residual stress or out-of-plane stress effects are included.
 
 ## Validation
-Use the **Validation** tab and select **Run all tests**. The checks include two stress-transformation cases, one rectangular rosette and one delta rosette. Tolerance is ±0.01 in the displayed units. For a formal submission, retain your own hand calculations and compare each intermediate quantity, not only the final outputs.
+Open the **Validation** tab to view the automatic comparison of all four reference cases against independent hand calculations (tolerance ±0.01 in displayed units), and use **Load** on any row to inspect the case interactively:
+
+| Scenario | Inputs | Key Expected Outputs |
+| --- | --- | --- |
+| 2D Stress · General biaxial | $\sigma_x=80, \sigma_y=20, \tau_{xy}=30\text{ MPa}, \theta=25^\circ$ | $\sigma_1=92.43,\ \sigma_2=7.57,\ \sigma_n=92.27,\ \tau_{nt}=-3.70\text{ MPa}$ |
+| 2D Stress · Pure normal difference | $\sigma_x=50, \sigma_y=-10, \tau_{xy}=0\text{ MPa}, \theta=45^\circ$ | $\sigma_1=50.00,\ \sigma_2=-10.00,\ \sigma_n=20.00,\ \tau_{nt}=-30.00\text{ MPa}$ |
+| Rectangular rosette (0/45/90) | $\varepsilon=(400, 250, -100)\ \mu\varepsilon,\ E=200\text{ GPa},\ \nu=0.3$ | $\varepsilon_x=400,\ \varepsilon_y=-100,\ \gamma_{xy}=200,\ \varepsilon_1=419.26\ \mu\varepsilon$ |
+| Delta rosette (0/60/120) | $\varepsilon=(300, 100, -100)\ \mu\varepsilon,\ E=200\text{ GPa},\ \nu=0.3$ | $\varepsilon_x=300,\ \varepsilon_y=-100,\ \gamma_{xy}=230.94,\ \varepsilon_1=330.94\ \mu\varepsilon$ |
 
 ## Deployment
 This is a static site. Enable **GitHub Pages** in repository Settings → Pages, choose the deployment source **Deploy from a branch**, select the default branch and `/ (root)`, then save. The site will be served at the repository's GitHub Pages URL.
