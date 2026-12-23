@@ -1,15 +1,20 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="MohrScope — Interactive 2D stress transformation, Mohr's circle, and strain rosette analyzer.">
+  <meta name="description"
+    content="MohrScope — Interactive 2D stress transformation, Mohr's circle, and strain rosette analyzer.">
   <title>MohrScope — 2D Stress &amp; Strain Rosette Analyzer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
   <header class="topbar">
     <a class="brand" href="#" aria-label="MohrScope Home">
@@ -72,7 +77,8 @@
             </div>
 
             <div class="slider-block">
-              <input id="theta-range" type="range" min="-180" max="180" step="0.5" value="25" aria-label="Plane angle slider">
+              <input id="theta-range" type="range" min="-180" max="180" step="0.5" value="25"
+                aria-label="Plane angle slider">
             </div>
 
             <div class="preset-row">
@@ -101,20 +107,42 @@
             </div>
 
             <dl class="kv-list">
-              <div><dt>Perp. normal σ<sub>t</sub></dt><dd id="st">—</dd></div>
-              <div><dt>Principal σ<sub>1</sub></dt><dd id="p1">—</dd></div>
-              <div><dt>Principal σ<sub>2</sub></dt><dd id="p2">—</dd></div>
-              <div><dt>Principal angle θ<sub>p</sub></dt><dd id="pangle">—</dd></div>
-              <div><dt>Max shear τ<sub>max</sub></dt><dd id="maxshear">—</dd></div>
-              <div><dt>Shear planes θ<sub>s</sub></dt><dd id="shearangle">—</dd></div>
-              <div><dt>Center / Radius</dt><dd id="avg-rad">—</dd></div>
+              <div>
+                <dt>Perp. normal σ<sub>t</sub></dt>
+                <dd id="st">—</dd>
+              </div>
+              <div>
+                <dt>Principal σ<sub>1</sub></dt>
+                <dd id="p1">—</dd>
+              </div>
+              <div>
+                <dt>Principal σ<sub>2</sub></dt>
+                <dd id="p2">—</dd>
+              </div>
+              <div>
+                <dt>Principal angle θ<sub>p</sub></dt>
+                <dd id="pangle">—</dd>
+              </div>
+              <div>
+                <dt>Max shear τ<sub>max</sub></dt>
+                <dd id="maxshear">—</dd>
+              </div>
+              <div>
+                <dt>Shear planes θ<sub>s</sub></dt>
+                <dd id="shearangle">—</dd>
+              </div>
+              <div>
+                <dt>Center / Radius</dt>
+                <dd id="avg-rad">—</dd>
+              </div>
             </dl>
           </div>
 
           <details class="card compact-card convention-drawer">
             <summary>Sign Convention &amp; Equations</summary>
             <div class="drawer-body">
-              <p><strong>Normal:</strong> + tension, − compression. <strong>Shear τ<sub>xy</sub>:</strong> + in +y on +x face.</p>
+              <p><strong>Normal:</strong> + tension, − compression. <strong>Shear τ<sub>xy</sub>:</strong> + in +y on +x
+                face.</p>
               <p><strong>Angle θ:</strong> CCW from +x to +n normal (+t is 90° CCW from +n).</p>
               <code>σ<sub>n</sub> = σ<sub>avg</sub> + ((σ<sub>x</sub>−σ<sub>y</sub>)/2)cos2θ + τ<sub>xy</sub>sin2θ</code>
               <code>τ<sub>nt</sub> = −((σ<sub>x</sub>−σ<sub>y</sub>)/2)sin2θ + τ<sub>xy</sub>cos2θ</code>
@@ -231,13 +259,34 @@
             </div>
 
             <dl class="kv-list">
-              <div><dt>Normal ε<sub>x</sub></dt><dd id="ex">—</dd></div>
-              <div><dt>Normal ε<sub>y</sub></dt><dd id="ey">—</dd></div>
-              <div><dt>Eng. shear γ<sub>xy</sub></dt><dd id="gxy">—</dd></div>
-              <div><dt>Principal ε<sub>1</sub></dt><dd id="ep1">—</dd></div>
-              <div><dt>Principal ε<sub>2</sub></dt><dd id="ep2">—</dd></div>
-              <div><dt>Max shear γ<sub>max</sub></dt><dd id="gmax">—</dd></div>
-              <div><dt>Principal θ<sub>p</sub></dt><dd id="epangle">—</dd></div>
+              <div>
+                <dt>Normal ε<sub>x</sub></dt>
+                <dd id="ex">—</dd>
+              </div>
+              <div>
+                <dt>Normal ε<sub>y</sub></dt>
+                <dd id="ey">—</dd>
+              </div>
+              <div>
+                <dt>Eng. shear γ<sub>xy</sub></dt>
+                <dd id="gxy">—</dd>
+              </div>
+              <div>
+                <dt>Principal ε<sub>1</sub></dt>
+                <dd id="ep1">—</dd>
+              </div>
+              <div>
+                <dt>Principal ε<sub>2</sub></dt>
+                <dd id="ep2">—</dd>
+              </div>
+              <div>
+                <dt>Max shear γ<sub>max</sub></dt>
+                <dd id="gmax">—</dd>
+              </div>
+              <div>
+                <dt>Principal θ<sub>p1</sub> / θ<sub>p2</sub></dt>
+                <dd id="epangle">—</dd>
+              </div>
             </dl>
 
             <div class="sub-label">STRESSES (MPa)</div>
@@ -290,7 +339,8 @@
         <div class="card-head">
           <div>
             <h2>Numerical Validation Against Hand Calculations</h2>
-            <p class="card-sub">Automatic verification of 2D stress transformation and both strain rosette types (tolerance ±0.01).</p>
+            <p class="card-sub">Automatic verification of 2D stress transformation and both strain rosette types
+              (tolerance ±0.01).</p>
           </div>
           <button class="btn-chip" id="run-tests" type="button">Re-run checks</button>
         </div>
@@ -314,10 +364,9 @@
   </main>
 
   <footer class="app-footer">
-    <span>MohrScope · EMT 5203 Experimental Stress Analysis</span>
-    <span>All calculations run locally in your browser</span>
   </footer>
 
   <script src="js/app.js"></script>
 </body>
+
 </html>

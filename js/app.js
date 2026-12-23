@@ -473,7 +473,7 @@ function updateRosette() {
   $("ep1").textContent = `${fmt(res.ep1)} µε`;
   $("ep2").textContent = `${fmt(res.ep2)} µε`;
   $("gmax").textContent = `${fmt(res.gmax)} µε`;
-  $("epangle").textContent = `${fmt(res.thetaP)}°`;
+  $("epangle").textContent = `${fmt(res.thetaP)}° / ${fmt(res.thetaP + 90)}°`;
 
   $("rsx").textContent = fmt(res.sx);
   $("rsy").textContent = fmt(res.sy);
@@ -494,7 +494,8 @@ function updateRosette() {
 
   steps.push(
     { title: "3. Principal strains & γmax", code: `ε1 = ${fmt(res.ep1)} µε,  ε2 = ${fmt(res.ep2)} µε,  γmax = ${fmt(res.gmax)} µε` },
-    { title: "4. Plane-stress Hooke’s law", code: `σx = ${fmt(res.sx)} MPa,  σy = ${fmt(res.sy)} MPa,  τxy = ${fmt(res.txy)} MPa` }
+    { title: "4. Principal directions (θp1, θp2)", code: `tan(2θp1) = γxy / (εx − εy) → θp1 = ${fmt(res.thetaP)}°,  θp2 = θp1 + 90° = ${fmt(res.thetaP + 90)}°` },
+    { title: "5. Plane-stress Hooke’s law", code: `σx = ${fmt(res.sx)} MPa,  σy = ${fmt(res.sy)} MPa,  τxy = ${fmt(res.txy)} MPa` }
   );
 
   $("rosette-steps").innerHTML = steps

@@ -2,8 +2,10 @@
 
 An interactive, browser-based educational tool for **2D stress transformation** and **strain-rosette analysis**. Built with plain HTML, CSS and JavaScript—no framework or build step required.
 
-## Run locally
-Open `index.html` in a modern browser, or serve the folder with any static web server. The app has no backend and does not send entered values anywhere.
+## Live Application
+Access the deployed application directly at: **https://ai-mron.github.io/MohrScope/**
+
+All calculations run locally in your browser—no backend or external data transmission is used.
 
 ## Features
 - Calculate normal and shear stress on a selected plane ($\sigma_n$, $\sigma_t$, $\tau_{nt}$).
@@ -83,7 +85,27 @@ Here the displayed implementation converts the E·µε product to MPa using the 
 - No temperature, plasticity, anisotropy, residual stress or out-of-plane stress effects are included.
 
 ## Validation
-Open the **Validation** tab to view the automatic comparison of all four reference cases against independent hand calculations (tolerance ±0.01 in displayed units), and use **Load** on any row to inspect the case interactively:
+
+### Worked Example Verification (Rectangular Strain Rosette — Problem 8.3)
+To validate the strain-rosette solver against independent hand calculations, **Problem 8.3** ($\varepsilon_A = 800\ \mu\varepsilon,\ \varepsilon_B = -100\ \mu\varepsilon,\ \varepsilon_C = -900\ \mu\varepsilon,\ E = 200\text{ GPa},\ \nu = 0.3$) is compared step by step below:
+
+#### 1. Problem Statement
+![Problem 8.3 question](docs/images/problem-8-3-question.png)
+
+#### 2. Calculation Working
+![Problem 8.3 working - strains and principal strains](docs/images/problem-8-3-working-1.png)
+
+![Problem 8.3 working - principal stresses](docs/images/problem-8-3-working-2.png)
+
+![Problem 8.3 working - principal angles](docs/images/problem-8-3-working-3.png)
+
+#### 3. MohrScope Application Results
+![MohrScope Strain Rosette results for Problem 8.3](docs/images/problem-8-3-app-result.png)
+
+All computed values match the calculations ($\varepsilon_1 = 801.47\ \mu\varepsilon$, $\varepsilon_2 = -901.47\ \mu\varepsilon$, $\sigma_1 = 116.71\text{ MPa}$, $\sigma_2 = -145.28\text{ MPa}$, $\theta_{p1} = -1.68^\circ$, $\theta_{p2} = 88.32^\circ$).
+
+### Built-in Automated Checks
+Open the **Validation** tab in the app to view the automatic comparison of the four built-in reference cases against hand calculations (tolerance ±0.01 in displayed units), and use **Load** on any row to inspect the case interactively:
 
 | Scenario | Inputs | Key Expected Outputs |
 | --- | --- | --- |
@@ -92,8 +114,7 @@ Open the **Validation** tab to view the automatic comparison of all four referen
 | Rectangular rosette (0/45/90) | $\varepsilon=(400, 250, -100)\ \mu\varepsilon,\ E=200\text{ GPa},\ \nu=0.3$ | $\varepsilon_x=400,\ \varepsilon_y=-100,\ \gamma_{xy}=200,\ \varepsilon_1=419.26\ \mu\varepsilon$ |
 | Delta rosette (0/60/120) | $\varepsilon=(300, 100, -100)\ \mu\varepsilon,\ E=200\text{ GPa},\ \nu=0.3$ | $\varepsilon_x=300,\ \varepsilon_y=-100,\ \gamma_{xy}=230.94,\ \varepsilon_1=330.94\ \mu\varepsilon$ |
 
-## Deployment
-This is a static site. Enable **GitHub Pages** in repository Settings → Pages, choose the deployment source **Deploy from a branch**, select the default branch and `/ (root)`, then save. The site will be served at the repository's GitHub Pages URL.
+
 
 ## Project structure
 ```
